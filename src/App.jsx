@@ -5,6 +5,8 @@ import Register from "./page/Register";
 import Login from "./page/Login";
 import ForgotPassword from "./page/ForgotPasswordd";
 import ChangePassword from "./page/ChangePassword";
+import Term from "./page/Term";
+import Dash from "./page/Dashboard";
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
         <Route path="/casino/login" element={<Login />} />
         <Route path="/casino/forgot-password" element={<ForgotPassword />} />
         <Route path="/casino/change-password" element={<ChangePassword />} />
+        <Route path="/term" element={<Term />} />
+        <Route path="/dash" element={<Dash/>} />
       </Routes>
     </BrowserRouter>
   );

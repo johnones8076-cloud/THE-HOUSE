@@ -16,25 +16,25 @@ function ChangePassword() {
 
         <div className="auth-heading">
           <span className="auth-eyebrow">ACCOUNT SECURITY</span>
-          <h1>Change password</h1>
-          <p>Create a new password for your account.</p>
+          <h1>No password required</h1>
+          <p>
+            THE HOUSE currently uses fictional demo profiles.
+            These profiles do not have passwords to change.
+          </p>
         </div>
 
-        <div className="auth-fields">
-          <label>
-            New password
-            <input type="password" placeholder="Enter new password" />
-          </label>
-
-          <label>
-            Confirm new password
-            <input type="password" placeholder="Confirm new password" />
-          </label>
+        <div className="auth-message">
+          Your demo profile is identified using its unique Demo ID.
+          If you need another profile, you can create one from the
+          registration page.
         </div>
 
-        <button type="button" className="auth-submit">
-          Update password <ArrowRight size={18} />
-        </button>
+        <Link
+          to="/casino/register"
+          className="auth-submit"
+        >
+          Create demo profile <ArrowRight size={18} />
+        </Link>
 
         <p className="auth-switch">
           <Link to="/casino/login">Return to login</Link>

@@ -1,8 +1,77 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Globe, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Globe,
+  ShieldCheck,
+} from "lucide-react";
+import API from "../services/api";
 import "./Auth.css";
 
 function Register() {
+  const [formData, setFormData] = useState({
+    username: "",
+    displayName: "",
+    email: "",
+  });
+
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setMessage("");
+
+    if (
+      !formData.username.trim() ||
+      !formData.displayName.trim() ||
+      !formData.email.trim()
+    ) {
+      setMessage("Please complete all fields.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API}/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Registration failed.");
+      }
+
+      setMessage(
+        ` profile created! Your ID is: ${data.user.demoId}`
+      );
+
+      setFormData({
+        username: "",
+        displayName: "",
+        email: "",
+      });
+    } catch (error) {
+      setMessage(error.message || "Unable to connect to server.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="auth-page">
       <Link to="/casino" className="auth-back">
@@ -12,59 +81,94 @@ function Register() {
       <section className="auth-card">
         <div className="auth-brand">
           <span className="auth-logo">H</span>
-          <span>THE<span className="brand-light">HOUSE</span></span>
+          <span>
+            THE<span className="brand-light">HOUSE</span>
+          </span>
         </div>
 
         <div className="auth-heading">
-          <span className="auth-eyebrow">YOUR JOURNEY STARTS HERE</span>
+          <span className="auth-eyebrow">
+            YOUR JOURNEY STARTS HERE
+          </span>
           <h1>Create your account</h1>
-          <p>Join the experience. Create your profile to continue.</p>
+          <p>Create a profile to explore the experience.</p>
         </div>
 
-        <button type="button" className="google-button">
+        <div className="google-button">
           <Globe size={19} />
-          Continue with Google
-        </button>
+          World Wide Access
+        </div>
 
         <div className="auth-divider">
-          <span>OR REGISTER WITH EMAIL</span>
+          <span>CREATE PROFILE</span>
         </div>
 
-        <div className="auth-fields">
-          <label>
-            Username
-            <input type="text" placeholder="Choose a username" />
-          </label>
+        <form onSubmit={handleRegister}>
+          <div className="auth-fields">
+            <label>
+              Display name
+              <input
+                type="text"
+                name="displayName"
+                placeholder="Enter a display name"
+                value={formData.displayName}
+                onChange={handleChange}
+                required
+              />
+            </label>
 
-          <label>
-            Email address
-            <input type="email" placeholder="Enter your email" />
-          </label>
+            <label>
+              Username
+              <input
+                type="text"
+                name="username"
+                placeholder="Choose a username"
+                value={formData.username}
+                onChange={handleChange}
+                required
+              />
+            </label>
 
-          <label>
-            Password
-            <input type="password" placeholder="Create a password" />
-          </label>
+            <label>
+              email
+              <input
+                type="email"
+                name="email"
+                placeholder="example@gmail.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+              {/* <small>Use a fictional address ending in .test</small> */}
+            </label>
+          </div>
 
-          <label>
-            Confirm password
-            <input type="password" placeholder="Confirm your password" />
-          </label>
-        </div>
+          {message && (
+            <p role="status" className="auth-message">
+              {message}
+            </p>
+          )}
 
-        <label className="auth-terms">
-          <input type="checkbox" />
+               <label className="auth-terms">
+          <input type="checkbox" required />
           <span>
-            I agree to the <Link to="/casino">Terms and Conditions</Link>.
+            I agree to the <Link to="/term">Terms and Conditions</Link>.
           </span>
         </label>
 
-        <button type="button" className="auth-submit">
-          Create account <ArrowRight size={18} />
-        </button>
+          <button
+            type="submit"
+            className="auth-submit"
+            disabled={loading}
+          >
+            {loading ? "Creating profile..." : "Create profile"}
+            <ArrowRight size={18} />
+          </button>
+        </form>
 
         <p className="auth-switch">
-          Already have an account? <Link to="/casino/login">Log in</Link>
+          Already have a profile?{" "}
+          <Link to="/casino/login">Log in</Link>
         </p>
 
         <div className="auth-security">

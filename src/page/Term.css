@@ -1,0 +1,149 @@
+.terms-page {
+  min-height: 100vh;
+  background: #080b16;
+  color: #e8eaf2;
+  padding: 35px 20px 70px;
+  font-family: Arial, sans-serif;
+}
+
+.terms-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #a8afc5;
+  text-decoration: none;
+  margin-bottom: 35px;
+  font-size: 14px;
+}
+
+.terms-back:hover {
+  color: #fff;
+}
+
+.terms-container {
+  max-width: 850px;
+  margin: auto;
+  background: #101629;
+  border: 1px solid #252d45;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.terms-header {
+  text-align: center;
+  padding: 55px 25px 40px;
+  border-bottom: 1px solid #252d45;
+}
+
+.terms-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  color: #8b91ff;
+  background: #20264a;
+  border-radius: 14px;
+}
+
+.terms-label {
+  color: #9299ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.terms-header h1 {
+  font-size: clamp(27px, 5vw, 38px);
+  margin: 15px 0;
+  color: #fff;
+}
+
+.terms-header p {
+  color: #a8afc5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.terms-header small {
+  display: block;
+  margin-top: 20px;
+  color: #747e99;
+}
+
+.terms-notice {
+  display: flex;
+  gap: 14px;
+  margin: 25px;
+  padding: 18px;
+  border: 1px solid #39416a;
+  border-radius: 9px;
+  background: #171e38;
+  color: #aeb5ff;
+}
+
+.terms-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.terms-notice p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.terms-content {
+  padding: 10px 35px 35px;
+}
+
+.terms-content section {
+  padding: 22px 0;
+  border-bottom: 1px solid #252d45;
+}
+
+.terms-content h2 {
+  color: #fff;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.terms-content p,
+.terms-content li {
+  color: #a8afc5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.terms-content ul {
+  padding-left: 22px;
+}
+
+.terms-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 23px;
+  border-top: 1px solid #252d45;
+  color: #747e99;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .terms-page {
+    padding: 20px 12px 45px;
+  }
+
+  .terms-header {
+    padding: 40px 18px 30px;
+  }
+
+  .terms-content {
+    padding: 5px 20px 25px;
+  }
+
+  .terms-notice {
+    margin: 18px;
+  }
+}

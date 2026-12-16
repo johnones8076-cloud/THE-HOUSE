@@ -183,6 +183,42 @@
   color: #68687e;
 }
 
+/* Demo information message */
+.auth-message {
+  padding: 15px;
+  margin-top: 20px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.07);
+  color: #bdbdce;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.d{
+  font-size:12px;
+  text-decoration:underline;
+  color:blue;
+
+}
+/* Make Link buttons look like buttons */
+a.auth-submit {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Button interaction */
+.auth-submit:active {
+  transform: translateY(0);
+}
+
+.auth-submit:focus-visible,
+.auth-back:focus-visible,
+.auth-switch a:focus-visible {
+  outline: 2px solid #b77aff;
+  outline-offset: 4px;
+}
+
 .auth-fields input:focus {
   border-color: #a855f7;
   box-shadow: 0 0 0 3px rgba(168, 85, 247, .1);
